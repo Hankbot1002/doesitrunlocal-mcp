@@ -1,0 +1,73 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.doesitrunlocal/dirl-mcp",
+  "title": "Does It Run Local? \u2014 Measured Local AI Hardware & Benchmark MCP",
+  "description": "Query real local hardware benchmarks (185 tracked open-weight models, 65 measured on Mac Studio M4 Max 128 GiB and 1x-4x NVIDIA DGX Spark) to check rig fit, verified speeds, and best current-generation models per task.",
+  "version": "1.0.0",
+  "status": "staging",
+  "websiteUrl": "https://doesitrunlocal.com",
+  "documentationUrl": "https://doesitrunlocal.com/mcp/",
+  "license": "CC-BY-4.0",
+  "dataSources": {
+    "modelsFeed": "https://doesitrunlocal.com/feeds/v1/models.json",
+    "rigsFeed": "https://doesitrunlocal.com/feeds/v1/rigs.json",
+    "schema": "https://doesitrunlocal.com/feeds/v1/schema.json",
+    "llmsTxt": "https://doesitrunlocal.com/llms.txt",
+    "wellKnownMcp": "https://doesitrunlocal.com/.well-known/mcp.json"
+  },
+  "nostr": {
+    "nip05": "_@doesitrunlocal.com",
+    "npub": "npub1z46cx4h99jmanl20ffuj80pzwjvgcwpnvgmtlncrnmj73rtn6w2s4ruesl"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "doesitrunlocal-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "transports": [
+    {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "-B",
+        "mcp_server/dirl_mcp_server.py",
+        "--transport",
+        "stdio",
+        "--feed-url",
+        "https://doesitrunlocal.com/feeds/v1/models.json"
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "command": "python3",
+      "args": [
+        "-B",
+        "mcp_server/dirl_mcp_server.py",
+        "--transport",
+        "http",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--feed-url",
+        "https://doesitrunlocal.com/feeds/v1/models.json"
+      ]
+    }
+  ],
+  "tools": [
+    "which_models_run_on_rig",
+    "is_model_measured",
+    "best_current_model_for_task"
+  ],
+  "resources": [
+    "dirl://feeds/v1/index",
+    "dirl://feeds/v1/models",
+    "dirl://feeds/v1/rigs",
+    "dirl://feeds/v1/schema"
+  ]
+}
